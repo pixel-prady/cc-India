@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Connections India</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root { --primary: #534AB7; }
+        .text-primary { color: var(--primary); }
+        .bg-primary { background-color: var(--primary); }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white shadow-md flex flex-col">
+        <div class="p-6">
+            <h1 class="text-2xl font-bold text-primary">Connections Admin</h1>
+        </div>
+        <nav class="flex-1 px-4 space-y-2">
+            <a href="index.html" class="block px-4 py-2 bg-primary text-white rounded">Dashboard</a>
+            <a href="puzzles.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded">Puzzle Library</a>
+            <a href="add-puzzle.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded">Add Puzzle</a>
+            <a href="leaderboard.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded">Leaderboard / Prizes</a>
+        </nav>
+        <div class="p-4 border-t">
+            <button id="logoutBtn" class="w-full text-left px-4 py-2 text-red-600 hover:bg-red-50 rounded">Logout</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8">
+        <h2 class="text-3xl font-bold mb-6">Overview</h2>
+        <div class="grid grid-cols-2 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                <h3 class="text-gray-500 font-semibold text-sm uppercase tracking-wider mb-2">Total Users</h3>
+                <p id="totalUsers" class="text-4xl font-bold text-primary">-</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                <h3 class="text-gray-500 font-semibold text-sm uppercase tracking-wider mb-2">Today's Solvers</h3>
+                <p id="todaySolvers" class="text-4xl font-bold text-primary">-</p>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { getAuthHeaders, logout } from './js/auth.js';
+        const API_BASE = 'http://localhost:3000/api';
+
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+
+        async function fetchStats() {
+            try {
+                const res = await fetch(`${API_BASE}/admin/stats/today`, { headers: getAuthHeaders() });
+                if (res.ok) {
+                    const data = await res.json();
+                    document.getElementById('totalUsers').textContent = data.total_users;
+                    document.getElementById('todaySolvers').textContent = data.today_solvers;
+                } else if (res.status === 401 || res.status === 403) {
+                    logout();
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        fetchStats();
+    </script>
+</body>
+</html>

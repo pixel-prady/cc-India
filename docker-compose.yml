@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:16
+    container_name: connections_india_db
+    environment:
+      POSTGRES_DB: connections_india
+      POSTGRES_USER: ci_user
+      POSTGRES_PASSWORD: your_strong_password_here
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    restart: unless-stopped

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Leaderboard - Connections India</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>:root { --primary: #534AB7; } .text-primary { color: var(--primary); } .bg-primary { background-color: var(--primary); }</style>
+</head>
+<body class="bg-gray-100 min-h-screen flex">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white shadow-md flex flex-col">
+        <div class="p-6">
+            <h1 class="text-2xl font-bold text-primary">Connections Admin</h1>
+        </div>
+        <nav class="flex-1 px-4 space-y-2">
+            <a href="index.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded">Dashboard</a>
+            <a href="puzzles.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded">Puzzle Library</a>
+            <a href="add-puzzle.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded">Add Puzzle</a>
+            <a href="leaderboard.html" class="block px-4 py-2 bg-primary text-white rounded">Leaderboard / Prizes</a>
+        </nav>
+        <div class="p-4 border-t">
+            <button id="logoutBtn" class="w-full text-left px-4 py-2 text-red-600 hover:bg-red-50 rounded">Logout</button>
+        </div>
+    </aside>
+
+    <main class="flex-1 p-8 overflow-y-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-3xl font-bold">Daily Leaderboard</h2>
+            <div>
+                <label class="font-semibold mr-2">Date:</label>
+                <input type="date" id="datePicker" class="border p-2 rounded">
+                <button id="loadBtn" class="bg-primary text-white px-4 py-2 rounded ml-2">Load</button>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-gray-50 border-b">
+                        <th class="p-4 font-semibold text-gray-600">Rank</th>
+                        <th class="p-4 font-semibold text-gray-600">Player</th>
+                        <th class="p-4 font-semibold text-gray-600">Score</th>
+                        <th class="p-4 font-semibold text-gray-600">Time (s)</th>
+                        <th class="p-4 font-semibold text-gray-600">UPI ID</th>
+                        <th class="p-4 font-semibold text-gray-600">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboardTable">
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script type="module" src="js/leaderboard.js"></script>
+</body>
+</html>

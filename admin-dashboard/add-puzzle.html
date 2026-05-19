@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Puzzle - Connections India</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root { --primary: #534AB7; }
+        .text-primary { color: var(--primary); }
+        .bg-primary { background-color: var(--primary); }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white shadow-md flex flex-col">
+        <div class="p-6">
+            <h1 class="text-2xl font-bold text-primary">Connections Admin</h1>
+        </div>
+        <nav class="flex-1 px-4 space-y-2">
+            <a href="index.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded">Dashboard</a>
+            <a href="puzzles.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded">Puzzle Library</a>
+            <a href="add-puzzle.html" class="block px-4 py-2 bg-primary text-white rounded">Add Puzzle</a>
+            <a href="leaderboard.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded">Leaderboard / Prizes</a>
+        </nav>
+        <div class="p-4 border-t">
+            <button id="logoutBtn" class="w-full text-left px-4 py-2 text-red-600 hover:bg-red-50 rounded">Logout</button>
+        </div>
+    </aside>
+
+    <main class="flex-1 p-8 overflow-y-auto">
+        <h2 class="text-3xl font-bold mb-6">Add New Puzzle</h2>
+        <div class="bg-white p-6 rounded-lg shadow-sm">
+            <form id="puzzleForm">
+                <div class="mb-6">
+                    <label class="block font-semibold mb-2">Puzzle Date (YYYY-MM-DD)</label>
+                    <input type="date" id="puzzleDate" class="border p-2 rounded w-64" required>
+                </div>
+                
+                <div id="categoriesContainer" class="space-y-6">
+                    <!-- JS will generate 4 categories -->
+                </div>
+
+                <div class="mt-8 pt-6 border-t flex items-center justify-between">
+                    <p id="errorMsg" class="text-red-500 font-bold hidden"></p>
+                    <p id="successMsg" class="text-green-600 font-bold hidden">Puzzle Saved Successfully!</p>
+                    <button type="submit" class="bg-primary text-white font-bold py-2 px-6 rounded hover:bg-opacity-90">Save Puzzle</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script type="module" src="js/add-puzzle.js"></script>
+</body>
+</html>

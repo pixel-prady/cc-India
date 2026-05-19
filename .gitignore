@@ -1,0 +1,48 @@
+# System & IDE files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment and Secrets (CRITICAL)
+.env
+.env.*
+server/.env
+!server/.env.example
+
+# Node.js / Server dependencies and logs
+node_modules/
+server/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Godot 4 specific ignores (for godot-app and connections-india)
+.godot/
+godot-app/.godot/
+godot-app/android/
+connections-india/.godot/
+connections-india/android/
+*.translation
+
+# Mobile Export builds (APKs, Android App Bundles)
+*.apk
+*.aab
+godot-app/build/
+connections-india/build/
+
+# Project documentation & agent guidelines (Preserved)
+AGENTS.md
+CONTEXT.md
+SPEC.md
+PROGRESS.md
+DECISIONS.md
+README.md
